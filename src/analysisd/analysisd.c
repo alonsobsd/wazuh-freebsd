@@ -2593,15 +2593,14 @@ bool w_hotreload_reload(OSList * list_msg) {
     w_hotreload_reload_internal_decoders();
 
     // Run the new ruleset
-<<<<<<< HEAD
     mdebug1("Unblocking input and rule matching threads (Enable new ruleset)");
 #if defined(__FreeBSD__)
     w_portable_rwlock_unlock_write(&g_hotreload_process_mutex);
+    w_portable_rwlock_unlock_write(&g_hotreload_ruleset_mutex);
 #else
-=======
-    mdebug1("Unblocking input threads (Enable new ruleset)");
->>>>>>> e0c7c04526 (Fix previous analysisd.c commit)
+    w_rwlock_unlock(&g_hotreload_process_mutex);
     w_rwlock_unlock(&g_hotreload_ruleset_mutex);
+#endif
 
     minfo("Ruleset reloaded successfully");
 
